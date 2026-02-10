@@ -1,0 +1,756 @@
+{
+	"info": {
+		"_postman_id": "a6e4d878-8149-4bbd-b9b8-a2f7cc561d56",
+		"name": "lms",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "20771906",
+		"_collection_link": "https://speeding-firefly-185267.postman.co/workspace/Team-Workspace~2d126190-991e-49a1-8532-b89d4c57e286/collection/20771906-a6e4d878-8149-4bbd-b9b8-a2f7cc561d56?action=share&source=collection_link&creator=20771906"
+	},
+	"item": [
+		{
+			"name": "register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "url",
+							"value": "https://bfsi.economictimes.indiatimes.com/rss/recentstories",
+							"type": "text",
+							"disabled": true
+						},
+						{
+							"key": "username",
+							"value": "Pravin",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "pravin@123",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/register/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"register",
+						""
+					],
+					"query": [
+						{
+							"key": "url",
+							"value": "https://bfsi.economictimes.indiatimes.com/rss/topstories",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "token",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "username",
+						"value": "pravin",
+						"type": "text"
+					},
+					{
+						"key": "password",
+						"value": "pravin@123",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/token/?username=lib1&password=pravin@123",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"token",
+						""
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "lib1"
+						},
+						{
+							"key": "password",
+							"value": "pravin@123"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "books",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5MDc0LCJpYXQiOjE3NzA2ODU0NzQsImp0aSI6ImFlYzEzZGZhNWM3MDRmNjk5YTBiNzlhMzFiNjNkNjc5IiwidXNlcl9pZCI6IjUifQ.7vzYeDw3VjqbvucLta5ueWhQITpBU4uHijj1tnUdy0E",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/books/1/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"books",
+						"1",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "books-id",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg0OTQwLCJpYXQiOjE3NzA2ODQ2NDAsImp0aSI6ImUxZWQ4OTlkMDQ1MzQ0MzViYWIzODJhNWVjODdlYmFiIiwidXNlcl9pZCI6IjUifQ.C-Gxt-CUnzst_VnsXTBMyIqg9edXZafI3nnTKmJRD_I",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/books/1/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"books",
+						"1",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "books-add",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5NTU0LCJpYXQiOjE3NzA2ODU5NTQsImp0aSI6IjJjZmJmYzFlYTgzMjQ2NmFiYzNmMzVlZjYyYjAxMzg3IiwidXNlcl9pZCI6IjIifQ.6DX_NcOHQiZ_1lixrr3sCk6nvQIuosXppAkZOpD9c9c",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/books/?title=demon1 &author=1&genres=1&isbn=212015-10.114-3",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"books",
+						""
+					],
+					"query": [
+						{
+							"key": "title",
+							"value": "demon1 "
+						},
+						{
+							"key": "author",
+							"value": "1"
+						},
+						{
+							"key": "genres",
+							"value": "1"
+						},
+						{
+							"key": "isbn",
+							"value": "212015-10.114-3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "books-delete",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5NTU0LCJpYXQiOjE3NzA2ODU5NTQsImp0aSI6IjJjZmJmYzFlYTgzMjQ2NmFiYzNmMzVlZjYyYjAxMzg3IiwidXNlcl9pZCI6IjIifQ.6DX_NcOHQiZ_1lixrr3sCk6nvQIuosXppAkZOpD9c9c",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/books/2/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"books",
+						"2",
+						""
+					],
+					"query": [
+						{
+							"key": "title",
+							"value": "demon1 ",
+							"disabled": true
+						},
+						{
+							"key": "author",
+							"value": "1",
+							"disabled": true
+						},
+						{
+							"key": "genres",
+							"value": "1",
+							"disabled": true
+						},
+						{
+							"key": "isbn",
+							"value": "212015-10.114-3",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reviews-add",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5MDc0LCJpYXQiOjE3NzA2ODU0NzQsImp0aSI6ImFlYzEzZGZhNWM3MDRmNjk5YTBiNzlhMzFiNjNkNjc5IiwidXNlcl9pZCI6IjUifQ.7vzYeDw3VjqbvucLta5ueWhQITpBU4uHijj1tnUdy0E",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/books/1/reviews/?rating=4",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"books",
+						"1",
+						"reviews",
+						""
+					],
+					"query": [
+						{
+							"key": "rating",
+							"value": "4"
+						},
+						{
+							"key": "comment",
+							"value": "good",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "reviews",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5MDc0LCJpYXQiOjE3NzA2ODU0NzQsImp0aSI6ImFlYzEzZGZhNWM3MDRmNjk5YTBiNzlhMzFiNjNkNjc5IiwidXNlcl9pZCI6IjUifQ.7vzYeDw3VjqbvucLta5ueWhQITpBU4uHijj1tnUdy0E",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/books/1/reviews/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"books",
+						"1",
+						"reviews",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "books-edit-by-librarian",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5NTU0LCJpYXQiOjE3NzA2ODU5NTQsImp0aSI6IjJjZmJmYzFlYTgzMjQ2NmFiYzNmMzVlZjYyYjAxMzg3IiwidXNlcl9pZCI6IjIifQ.6DX_NcOHQiZ_1lixrr3sCk6nvQIuosXppAkZOpD9c9c",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/books/1/?title=demon",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"books",
+						"1",
+						""
+					],
+					"query": [
+						{
+							"key": "title",
+							"value": "demon"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "authors",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5NTU0LCJpYXQiOjE3NzA2ODU5NTQsImp0aSI6IjJjZmJmYzFlYTgzMjQ2NmFiYzNmMzVlZjYyYjAxMzg3IiwidXNlcl9pZCI6IjIifQ.6DX_NcOHQiZ_1lixrr3sCk6nvQIuosXppAkZOpD9c9c",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/authors",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"authors"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "authors-add",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5NTU0LCJpYXQiOjE3NzA2ODU5NTQsImp0aSI6IjJjZmJmYzFlYTgzMjQ2NmFiYzNmMzVlZjYyYjAxMzg3IiwidXNlcl9pZCI6IjIifQ.6DX_NcOHQiZ_1lixrr3sCk6nvQIuosXppAkZOpD9c9c",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/authors/?name=sahil",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"authors",
+						""
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "sahil"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "genres",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5NTU0LCJpYXQiOjE3NzA2ODU5NTQsImp0aSI6IjJjZmJmYzFlYTgzMjQ2NmFiYzNmMzVlZjYyYjAxMzg3IiwidXNlcl9pZCI6IjIifQ.6DX_NcOHQiZ_1lixrr3sCk6nvQIuosXppAkZOpD9c9c",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/genres/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"genres",
+						""
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "sahil",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "genres",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjg5NTU0LCJpYXQiOjE3NzA2ODU5NTQsImp0aSI6IjJjZmJmYzFlYTgzMjQ2NmFiYzNmMzVlZjYyYjAxMzg3IiwidXNlcl9pZCI6IjIifQ.6DX_NcOHQiZ_1lixrr3sCk6nvQIuosXppAkZOpD9c9c",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/genres/?name=defds",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"genres",
+						""
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "defds"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "borrow/book-id",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjkxOTA4LCJpYXQiOjE3NzA2ODgzMDgsImp0aSI6Ijk1Y2RiZTNjOGE5MDQ3ZWVhNTZkYjg2ZWQ4YWJlMWIyIiwidXNlcl9pZCI6IjUifQ.szxhi6tFdoNkEI8gBbvJ8PR2T2L4OgUbbcxVbWLYlRQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "book",
+						"value": "1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/borrow/?book=1",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"borrow",
+						""
+					],
+					"query": [
+						{
+							"key": "book",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "borrow-get",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjkxOTA4LCJpYXQiOjE3NzA2ODgzMDgsImp0aSI6Ijk1Y2RiZTNjOGE5MDQ3ZWVhNTZkYjg2ZWQ4YWJlMWIyIiwidXNlcl9pZCI6IjUifQ.szxhi6tFdoNkEI8gBbvJ8PR2T2L4OgUbbcxVbWLYlRQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/borrow/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"borrow",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "borrow/id/approve/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjkyMTUyLCJpYXQiOjE3NzA2ODg1NTIsImp0aSI6IjkzOWVlNzg1MjIxNTRkMDliYzk0MzU2MjkyMTA0ZmY0IiwidXNlcl9pZCI6IjIifQ.xUDnfKleUQCvkzo-6lA5w7MnlTUmfbzRufQBqhgZXGM",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/borrow/2/approve/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"borrow",
+						"2",
+						"approve",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "borrow/id/reject/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjkyMTUyLCJpYXQiOjE3NzA2ODg1NTIsImp0aSI6IjkzOWVlNzg1MjIxNTRkMDliYzk0MzU2MjkyMTA0ZmY0IiwidXNlcl9pZCI6IjIifQ.xUDnfKleUQCvkzo-6lA5w7MnlTUmfbzRufQBqhgZXGM",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/borrow/3/reject/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"borrow",
+						"3",
+						"reject",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "borrow/id/return/",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwNjkyMTUyLCJpYXQiOjE3NzA2ODg1NTIsImp0aSI6IjkzOWVlNzg1MjIxNTRkMDliYzk0MzU2MjkyMTA0ZmY0IiwidXNlcl9pZCI6IjIifQ.xUDnfKleUQCvkzo-6lA5w7MnlTUmfbzRufQBqhgZXGM",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/borrow/2/return/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"borrow",
+						"2",
+						"return",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
